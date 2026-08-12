@@ -1,11 +1,8 @@
-# TriaSaúde — Interface de demonstração
+# TriaSaúde — Triagem de Saúde com IA
 
-# TriaSaúde — Interface conectada à infraestrutura real
+Esta é a **nova interface em Streamlit** do TriaSaúde, conectada diretamente à infraestrutura real de dados e IA.
 
-Interface em Streamlit que se conecta **diretamente ao mesmo banco Supabase usado pelo
-workflow n8n de produção**: faz busca por similaridade (RAG) na tabela `protocolos_saude`
-via pgvector, classifica o risco com a API do Google Gemini, e consulta a tabela
-`unidades_saude` para indicar a UBS/UPA mais próxima.
+O projeto utiliza **RAG (Retrieval-Augmented Generation)** cruzando os sintomas relatados pelo paciente com uma **base de dados oficial do governo (Protocolos do Ministério da Saúde)**. O sistema busca por similaridade semântica na tabela `protocolos_saude` via pgvector no Supabase, classifica o risco clínico de forma segura usando a API do Google Gemini, e em seguida cruza a gravidade com a tabela `unidades_saude` para indicar a unidade de atendimento mais próxima e apropriada (UBS, UPA ou SAMU).
 
 Pré-requisitos (precisam já estar prontos no Supabase antes de usar este app):
 - Tabela `protocolos_saude` populada (rodando `ingest_protocolos.py` ou o workflow
