@@ -1,0 +1,32 @@
+# TriaSaúde - variáveis de ambiente
+# Copie este arquivo para .env e preencha com seus valores reais.
+# NUNCA commite o .env (com valores reais) no git.
+
+# --- Google Gemini ---
+# Usada pelo script de ingestão (embeddings) e pelos nodes LangChain no n8n (Chat Model + Embeddings)
+# Pegue sua chave em: https://aistudio.google.com/apikey
+GEMINI_API_KEY=AIza...
+
+# --- Supabase / Postgres ---
+# Connection string do Postgres do seu projeto Supabase
+# Achável em: Project Settings -> Database -> Connection string -> URI
+# Usada pelo script de ingestão (ingest_protocolos.py) via psycopg2
+SUPABASE_DB_URL=postgresql://postgres:[SUA-SENHA]@[SEU-HOST].supabase.co:5432/postgres
+
+# URL do projeto Supabase (para uso via API REST / cliente supabase-js ou supabase-py, se precisar futuramente)
+SUPABASE_URL=https://[SEU-PROJETO].supabase.co
+
+# Chave anon (pública, segura para uso em cliente) - Project Settings -> API
+SUPABASE_ANON_KEY=eyJ...
+
+# Chave service_role (uso apenas server-side/backend, NUNCA expor no frontend) - Project Settings -> API
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
+
+# --- n8n (se for rodar self-hosted ou precisar referenciar via webhook) ---
+# URL base da instância n8n, usada para montar a URL do webhook do chatbot
+N8N_BASE_URL=https://seu-n8n.exemplo.com
+
+# --- WhatsApp (Evolution API ou WhatsApp Business Cloud, dependendo do que você escolher) ---
+# Preencha conforme o provedor que for integrar
+WHATSAPP_API_URL=
+WHATSAPP_API_TOKEN=
